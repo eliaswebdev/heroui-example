@@ -1,11 +1,11 @@
+import { Code } from "@heroui/code";
 import { Link } from "@heroui/link";
 import { Snippet } from "@heroui/snippet";
-import { Code } from "@heroui/code";
 import { button as buttonStyles } from "@heroui/theme";
 
-import { siteConfig } from "@/config/site";
-import { title, subtitle } from "@/components/primitives";
 import { GithubIcon } from "@/components/icons";
+import { subtitle, title } from "@/components/primitives";
+import { siteConfig } from "@/config/site";
 import DefaultLayout from "@/layouts/default";
 
 export default function IndexPage() {
@@ -44,6 +44,10 @@ export default function IndexPage() {
             <GithubIcon size={20} />
             GitHub
           </Link>
+        </div>
+        <div>
+          <h3>My pages</h3>
+          <Link href="/rgba">RGBA</Link>
         </div>
 
         <div className="mt-8">

@@ -1,6 +1,6 @@
-import { useState } from "react";
 import { Slider } from "@heroui/slider";
 import { Snippet } from "@heroui/snippet";
+import { useState } from "react";
 
 import { rgbaToHex } from "./rgbaToHex";
 
@@ -18,12 +18,48 @@ export default function DocsPage() {
       <section className="flex flex-col items-center justify-center gap-4 py-8 md:py-10">
         <div className="inline-block max-w-lg text-center justify-center">
           <h1 className={title()}>RGBA Color</h1>
-          <div
-            className="mt-4 w-[255px] h-[255px] bg-white mb-5 border"
-            style={{
-              backgroundColor: `rgba(${red}, ${green}, ${blue}, ${alpha})`,
-            }}
-          />
+          <div className="flex flex-row items-center gap-3 mb-5">
+            <div>
+              <div
+                className="mt-4 w-[100px] h-[100px] bg-white border"
+                style={{
+                  backgroundColor: `rgba(${red}, 0, 0, ${alpha})`,
+                }}
+              />
+              <div className="text-center mt-2">R ({red})</div>
+            </div>
+            <div>
+              <div
+                className="mt-4 w-[100px] h-[100px] bg-white border"
+                style={{
+                  backgroundColor: `rgba(0, ${green}, 0, ${alpha})`,
+                }}
+              />
+              <div className="text-center mt-2">G ({green})</div>
+            </div>
+            <div>
+              <div
+                className="mt-4 w-[100px] h-[100px] bg-white border"
+                style={{
+                  backgroundColor: `rgba(0, 0, ${blue}, ${alpha})`,
+                }}
+              />
+              <div className="text-center mt-2">B ({blue})</div>
+            </div>
+            <div>
+              <div
+                className="mt-4 w-[100px] h-[100px] bg-white border"
+                style={{
+                  backgroundColor: `${
+                    rgbaToHex(`rgba(${red}, ${green}, ${blue}, ${alpha})`).hex
+                  }`,
+                }}
+              />
+              <div className="text-center mt-2">
+                RGB ({red}, {green}, {blue})
+              </div>
+            </div>
+          </div>
           <Snippet className="mb-10" size="lg" symbol={false}>
             {rgbaToHex(`rgba(${red}, ${green}, ${blue}, ${alpha})`).hex}
           </Snippet>
